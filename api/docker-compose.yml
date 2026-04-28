@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: assistive_vision_api
+    restart: always # Tenta reiniciar automaticamente a API caso ela caia
+    ports:
+      - "8000:8000" # Mapeia a porta 8000 do host para a 8000 do container
+    volumes:
+      # Sincroniza a pasta atual com a pasta /app do container.
+      # Útil em ambiente local de desenvolvimento para hot-reload.
+      - .:/app
